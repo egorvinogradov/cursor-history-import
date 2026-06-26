@@ -109,8 +109,8 @@ dry_run = os.environ.get("DRY_RUN") == "1"
 
 t0 = time.time()
 
-s = sqlite3.connect(f"file:{src}?mode=ro", uri=True); s.text_factory = str
-m = sqlite3.connect(db); m.text_factory = str
+s = sqlite3.connect(f"file:{src}?mode=ro&immutable=1", uri=True); s.text_factory = str
+m = sqlite3.connect(db, uri=True); m.text_factory = str
 
 def s_get(key):
     row = s.execute("SELECT value FROM ItemTable WHERE key=?", (key,)).fetchone()
@@ -263,7 +263,7 @@ try:
 
     if not no_blobs:
         print("syncing agentKv:* blob store from source...", flush=True)
-        cur.execute("ATTACH DATABASE ? AS src", (src,))
+        cur.execute("ATTACH DATABASE ? AS src", (f"file:{src}?mode=ro&immutable=1",))
         before = cur.execute(
             "SELECT COUNT(*) FROM cursorDiskKV WHERE key LIKE 'agentKv:%'"
         ).fetchone()[0]
