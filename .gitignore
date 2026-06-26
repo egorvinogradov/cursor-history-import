@@ -1,0 +1,29 @@
+# Cursor SQLite snapshots and backups
+*.vscdb
+*.vscdb-*
+*.vscdb.bak*
+
+# SQL dumps / rollback files
+*.sql
+
+# CSV exports
+*.csv
+
+# macOS
+.DS_Store
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / misc
+node_modules/
